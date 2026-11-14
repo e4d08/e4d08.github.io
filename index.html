@@ -45,18 +45,14 @@
           <span class="brand-name">Дан Кахян</span>
         </a>
 
-        <div class="nav-actions d-flex align-items-center gap-2 ms-auto ms-lg-0 order-lg-3">
-          <div class="dropdown theme-switcher">
-            <button class="btn theme-btn dropdown-toggle" id="themeToggle" type="button"
-                    data-bs-toggle="dropdown" aria-expanded="false" aria-label="Выбрать тему оформления">
-              <i class="bi bi-circle-half theme-icon" aria-hidden="true"></i>
-              <span class="theme-label d-none d-sm-inline">Системная</span>
+        <div class="nav-actions d-flex align-items-center gap-2 order-lg-3">
+          <div class="theme-switcher" role="group" aria-label="Тема оформления">
+            <button class="theme-choice" type="button" data-theme-value="light" aria-label="Светлая тема" aria-pressed="false">
+              <i class="bi bi-sun" aria-hidden="true"></i>
             </button>
-            <ul class="dropdown-menu dropdown-menu-end" role="menu" aria-labelledby="themeToggle">
-              <li><button class="dropdown-item theme-option" type="button" role="menuitemradio" aria-checked="true" data-theme-value="system"><i class="bi bi-circle-half" aria-hidden="true"></i><span>Системная</span></button></li>
-              <li><button class="dropdown-item theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-value="light"><i class="bi bi-sun" aria-hidden="true"></i><span>Светлая</span></button></li>
-              <li><button class="dropdown-item theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-value="dark"><i class="bi bi-moon-stars" aria-hidden="true"></i><span>Тёмная</span></button></li>
-            </ul>
+            <button class="theme-choice" type="button" data-theme-value="dark" aria-label="Тёмная тема" aria-pressed="false">
+              <i class="bi bi-moon-stars" aria-hidden="true"></i>
+            </button>
           </div>
 
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav"

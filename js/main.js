@@ -4,23 +4,14 @@
   const root = document.documentElement;
   const storageKey = "bio-theme";
   const systemQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
-  const themes = {
-    system: { label: "Системная", icon: "bi-circle-half" },
-    light: { label: "Светлая", icon: "bi-sun" },
-    dark: { label: "Тёмная", icon: "bi-moon-stars" }
-  };
-
-  const themeToggle = document.getElementById("themeToggle");
-  const themeLabel = themeToggle ? themeToggle.querySelector(".theme-label") : null;
-  const themeIcon = themeToggle ? themeToggle.querySelector(".theme-icon") : null;
-  const themeOptions = document.querySelectorAll(".theme-option");
+  const allowedThemes = ["light", "dark", "system"];
+  const themeButtons = Array.from(document.querySelectorAll(".theme-choice"));
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
   function getStoredTheme() {
     try {
       const stored = localStorage.getItem(storageKey);
-      return stored && themes[stored] ? stored : "system";
+      return allowedThemes.indexOf(stored) !== -1 ? stored : "system";
     } catch (error) {
       return "system";
     }
@@ -36,36 +27,23 @@
   }
 
   function updateThemeUI() {
-    const theme = themes[currentTheme];
+    const activeTheme = effectiveTheme(currentTheme);
 
-    if (themeLabel) {
-      themeLabel.textContent = theme.label;
-    }
-
-    if (themeIcon) {
-      themeIcon.className = "bi " + theme.icon + " theme-icon";
-    }
-
-    if (themeToggle) {
-      themeToggle.setAttribute("aria-label", "Тема: " + theme.label.toLowerCase() + ". Выбрать тему");
-    }
-
-    themeOptions.forEach(function (option) {
-      const isActive = option.dataset.themeValue === currentTheme;
-      option.classList.toggle("active", isActive);
-      option.setAttribute("aria-checked", String(isActive));
+    themeButtons.forEach(function (button) {
+      const isActive = button.dataset.themeValue === activeTheme;
+      button.setAttribute("aria-pressed", String(isActive));
     });
 
     if (themeColorMeta) {
       themeColorMeta.setAttribute(
         "content",
-        effectiveTheme(currentTheme) === "dark" ? "#0c0c10" : "#f6f4ef"
+        activeTheme === "dark" ? "#0c0c10" : "#f6f4ef"
       );
     }
   }
 
   function applyTheme(theme, persist) {
-    currentTheme = themes[theme] ? theme : "system";
+    currentTheme = allowedThemes.indexOf(theme) !== -1 ? theme : "system";
     root.setAttribute("data-theme", currentTheme);
     root.setAttribute("data-bs-theme", effectiveTheme(currentTheme));
 
@@ -80,13 +58,9 @@
     updateThemeUI();
   }
 
-  themeOptions.forEach(function (option) {
-    option.addEventListener("click", function () {
-      applyTheme(option.dataset.themeValue, true);
-
-      if (window.bootstrap && window.bootstrap.Dropdown) {
-        window.bootstrap.Dropdown.getOrCreateInstance(themeToggle).hide();
-      }
+  themeButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      applyTheme(button.dataset.themeValue, true);
     });
   });
 
