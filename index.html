@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ru" data-bs-theme="light" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Личная страница Дана Кахяна — студента программной инженерии СПбГУ, разработчика и автора открытых проектов.">
+  <meta name="theme-color" content="#f6f4ef">
+  <title>Дан Кахян — студент и разработчик</title>
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <script>
+    // Тема применяется до отрисовки страницы, чтобы избежать мигания.
+    (function () {
+      var root = document.documentElement;
+      var stored = null;
+      try { stored = localStorage.getItem('bio-theme'); } catch (e) {}
+      var theme = ['light', 'dark', 'system'].indexOf(stored) !== -1 ? stored : 'system';
+      var dark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', theme);
+      root.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+      root.classList.add('js');
+      var themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) {
+        themeColor.setAttribute('content', dark ? '#0c0c10' : '#f6f4ef');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg site-nav" aria-label="Основная навигация">
+      <div class="container">
+        <a class="navbar-brand" href="#top" aria-label="Дан Кахян — на главную">
+          <span class="brand-mark" aria-hidden="true">ДК</span>
+          <span class="brand-name">Дан Кахян</span>
+        </a>
+
+        <div class="nav-actions d-flex align-items-center gap-2 ms-auto ms-lg-0 order-lg-3">
+          <div class="dropdown theme-switcher">
+            <button class="btn theme-btn dropdown-toggle" id="themeToggle" type="button"
+                    data-bs-toggle="dropdown" aria-expanded="false" aria-label="Выбрать тему оформления">
+              <i class="bi bi-circle-half theme-icon" aria-hidden="true"></i>
+              <span class="theme-label d-none d-sm-inline">Системная</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" role="menu" aria-labelledby="themeToggle">
+              <li><button class="dropdown-item theme-option" type="button" role="menuitemradio" aria-checked="true" data-theme-value="system"><i class="bi bi-circle-half" aria-hidden="true"></i><span>Системная</span></button></li>
+              <li><button class="dropdown-item theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-value="light"><i class="bi bi-sun" aria-hidden="true"></i><span>Светлая</span></button></li>
+              <li><button class="dropdown-item theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-value="dark"><i class="bi bi-moon-stars" aria-hidden="true"></i><span>Тёмная</span></button></li>
+            </ul>
+          </div>
+
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav"
+                  aria-controls="siteNav" aria-expanded="false" aria-label="Открыть меню">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-lg-2" id="siteNav">
+          <ul class="navbar-nav ms-lg-auto">
+            <li class="nav-item"><a class="nav-link" href="#about">Обо мне</a></li>
+            <li class="nav-item"><a class="nav-link" href="#skills">Навыки</a></li>
+            <li class="nav-item"><a class="nav-link" href="#projects">Проекты</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Контакты</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-glow hero-glow--one" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow--two" aria-hidden="true"></div>
+
+      <div class="container position-relative">
+        <div class="row align-items-center g-5 g-lg-4">
+          <div class="col-lg-7">
+            <div class="reveal">
+              <span class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                Открыт к проектам
+              </span>
+            </div>
+
+            <h1 class="hero-title reveal" style="--reveal-delay: 70ms;">
+              <span class="hero-title-pre">Привет, я</span>
+              <span class="text-gradient">Дан Кахян</span>
+            </h1>
+
+            <p class="hero-role reveal" style="--reveal-delay: 130ms;">Студент СПбГУ · программная инженерия</p>
+
+            <p class="hero-lead reveal" style="--reveal-delay: 180ms;">
+              Разрабатываю прикольные штуки. Учусь программной инженерии, иногда занимаюсь
+              чем-нибудь низкоуровневым. Вайбкодю через deepseek-flash.
+            </p>
+
+            <div class="hero-actions reveal" style="--reveal-delay: 230ms;">
+              <a class="btn btn-accent btn-lg" href="https://t.me/dec35ac3495041e8c6d4193c24847c03" target="_blank" rel="noopener noreferrer">
+                Написать в Telegram
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+              </a>
+              <a class="btn btn-ghost btn-lg" href="#about">Узнать больше</a>
+            </div>
+
+            <div class="hero-meta reveal" style="--reveal-delay: 280ms;">
+              <span class="hero-location"><i class="bi bi-mortarboard" aria-hidden="true"></i> СПбГУ · матмех, 2 курс</span>
+              <span class="hero-meta-divider" aria-hidden="true"></span>
+              <ul class="social-list" aria-label="Социальные сети">
+                <li>
+                  <a class="social-link" href="https://t.me/dec35ac3495041e8c6d4193c24847c03" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+                    <i class="bi bi-telegram" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li>
+                  <a class="social-link" href="https://github.com/e4d08" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <i class="bi bi-github" aria-hidden="true"></i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="portrait-wrap reveal" style="--reveal-delay: 150ms;">
+              <div class="portrait-orbit portrait-orbit--back" aria-hidden="true"></div>
+              <div class="portrait-orbit portrait-orbit--front" aria-hidden="true"></div>
+
+              <figure class="portrait portrait--photo">
+                <img class="portrait-photo" src="assets/picture.jpg" alt="Дан Кахян" width="622" height="800" decoding="async">
+                <figcaption class="portrait-caption">СПбГУ · матмех</figcaption>
+              </figure>
+
+              <div class="floating-card floating-card--experience">
+                <span class="floating-icon floating-icon--warm"><i class="bi bi-mortarboard" aria-hidden="true"></i></span>
+                <span><strong>2 курс</strong><small>СПбГУ · матмех</small></span>
+              </div>
+
+              <div class="floating-card floating-card--projects">
+                <strong>RISC-V</strong>
+                <span>open-source<br>проект</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-4">
+            <div class="section-heading reveal">
+              <p class="eyebrow"><span>01</span> Обо мне</p>
+              <h2>Чистый код и интересные задачи</h2>
+            </div>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="about-copy reveal" style="--reveal-delay: 80ms;">
+              <p class="about-lead">
+                Меня зовут Дан. Уже второй год учусь программной инженерии на матмехе СПбГУ —
+                лучшем факультете России.
+              </p>
+              <p>
+                Люблю чистый минималистичный код, Arch Linux и задачи, над которыми нужно
+                хорошенько подумать. Не люблю плохой код, Ubuntu и фиксить баги.
+              </p>
+              <p>
+                Сейчас открыт к интересным проектам: от низкоуровневых экспериментов
+                до веба и мобильной разработки.
+              </p>
+            </div>
+
+            <div class="facts-grid reveal" style="--reveal-delay: 140ms;">
+              <div class="fact">
+                <span class="fact-icon"><i class="bi bi-mortarboard" aria-hidden="true"></i></span>
+                <span class="fact-label">Обучение</span>
+                <span class="fact-value">2 курс</span>
+              </div>
+              <div class="fact">
+                <span class="fact-icon"><i class="bi bi-building" aria-hidden="true"></i></span>
+                <span class="fact-label">Факультет</span>
+                <span class="fact-value">Матмех СПбГУ</span>
+              </div>
+              <div class="fact">
+                <span class="fact-icon"><i class="bi bi-cpu" aria-hidden="true"></i></span>
+                <span class="fact-label">Специализация</span>
+                <span class="fact-value">Системное программирование</span>
+              </div>
+              <div class="fact">
+                <span class="fact-icon"><i class="bi bi-check2-circle" aria-hidden="true"></i></span>
+                <span class="fact-label">Статус</span>
+                <span class="fact-value">Открыт к проектам</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section section--soft" id="skills">
+      <div class="container">
+        <div class="row align-items-end g-3 section-heading-row">
+          <div class="col-lg-7">
+            <div class="section-heading reveal">
+              <p class="eyebrow"><span>02</span> Навыки</p>
+              <h2>Что я умею</h2>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <p class="section-note reveal" style="--reveal-delay: 80ms;">
+              Работаю с системами, языками и интерфейсами: от низкоуровневого кода на C
+              до веба и мобильной разработки.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <article class="skill-card reveal" style="--reveal-delay: 0ms;">
+              <span class="skill-icon"><i class="bi bi-cpu" aria-hidden="true"></i></span>
+              <h3>Системный уровень</h3>
+              <p>Низкоуровневый код, Linux и инструменты, с которыми полезно дружить.</p>
+              <ul class="tag-list" aria-label="Системные навыки">
+                <li>C</li>
+                <li>GNU/Linux</li>
+                <li>GCC</li>
+                <li>Valgrind</li>
+                <li>RISC-V</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="skill-card reveal" style="--reveal-delay: 90ms;">
+              <span class="skill-icon skill-icon--violet"><i class="bi bi-braces" aria-hidden="true"></i></span>
+              <h3>Языки и платформы</h3>
+              <p>Разные языки под разные задачи — от небольших скриптов до приложений и сервисов.</p>
+              <ul class="tag-list" aria-label="Языки и платформы">
+                <li>Python</li>
+                <li>Go</li>
+                <li>Kotlin</li>
+                <li>Node.js</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="skill-card reveal" style="--reveal-delay: 180ms;">
+              <span class="skill-icon skill-icon--warm"><i class="bi bi-window-stack" aria-hidden="true"></i></span>
+              <h3>Веб и инструменты</h3>
+              <p>Интерфейсы, мобильная разработка и процессы, которые помогают не терять темп.</p>
+              <ul class="tag-list" aria-label="Веб-разработка и инструменты">
+                <li>React</li>
+                <li>Jetpack Compose</li>
+                <li>Web</li>
+                <li>Git</li>
+                <li>Agile</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-4">
+            <div class="section-heading reveal">
+              <p class="eyebrow"><span>03</span> Проекты</p>
+              <h2>Учёба и проекты</h2>
+              <p class="section-note mt-3">
+                Учусь системному программированию и применяю знания в проектах —
+                от учебного архиватора до вклада в Boost.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="timeline">
+              <article class="timeline-item reveal" style="--reveal-delay: 0ms;">
+                <div class="timeline-period">
+                  <span>Сейчас</span>
+                  <span class="now-badge">2 курс</span>
+                </div>
+                <div class="timeline-body">
+                  <div class="timeline-title-row">
+                    <h3>Программная инженерия</h3>
+                    <span class="company">СПбГУ · матмех</span>
+                  </div>
+                  <p>Кафедра системного программирования. Учусь совмещать теорию с учебными и личными проектами.</p>
+                </div>
+              </article>
+
+              <article class="timeline-item reveal" style="--reveal-delay: 80ms;">
+                <div class="timeline-period">
+                  <span>Практика</span>
+                </div>
+                <div class="timeline-body">
+                  <div class="timeline-title-row">
+                    <h3>hfm</h3>
+                    <a class="company project-link" href="https://github.com/e4d08/hfm" target="_blank" rel="noopener noreferrer" aria-label="Открыть репозиторий hfm на GitHub">
+                      GitHub <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                  <p>Архиватор на C, написанный в рамках учебной практики. Исходный код открыт на GitHub.</p>
+                </div>
+              </article>
+
+              <article class="timeline-item reveal" style="--reveal-delay: 160ms;">
+                <div class="timeline-period">
+                  <span>Open Source</span>
+                </div>
+                <div class="timeline-body">
+                  <div class="timeline-title-row">
+                    <h3>Boost.UUID</h3>
+                    <a class="company project-link" href="https://github.com/boostorg/uuid/pull/196" target="_blank" rel="noopener noreferrer" aria-label="Открыть пул-реквест Boost.UUID на GitHub">
+                      PR #196 <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                  <p>Пул-реквест с переносом SIMD-реализации разбора UUID на RISC-V.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-orb contact-orb--one" aria-hidden="true"></div>
+          <div class="contact-orb contact-orb--two" aria-hidden="true"></div>
+
+          <div class="row align-items-end g-4 position-relative">
+            <div class="col-lg-8">
+              <p class="eyebrow eyebrow--light"><span>04</span> Контакты</p>
+              <h2>Давайте сделаем<br>что-то интересное</h2>
+              <p class="contact-lead">
+                Открыт к проектам, совместным экспериментам и интересным задачам.
+                Если есть идея — напишите в Telegram.
+              </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <a class="btn btn-light btn-lg contact-btn" href="https://t.me/dec35ac3495041e8c6d4193c24847c03" target="_blank" rel="noopener noreferrer">
+                Написать в Telegram
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-links position-relative">
+            <a href="https://t.me/dec35ac3495041e8c6d4193c24847c03" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-telegram" aria-hidden="true"></i> Telegram
+            </a>
+            <a href="https://github.com/e4d08" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-github" aria-hidden="true"></i> GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <a class="footer-brand" href="#top" aria-label="Наверх">
+          <span class="brand-mark brand-mark--small" aria-hidden="true">ДК</span>
+          <span>Дан Кахян</span>
+        </a>
+        <p class="footer-copy">© <span id="year">2026</span> Дан Кахян. Собрано с любовью и Bootstrap.</p>
+        <a class="footer-top" href="#top">Наверх <i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
