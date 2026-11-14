@@ -78,32 +78,6 @@
 
   applyTheme(currentTheme, false);
 
-  // Мягкое появление секций при прокрутке.
-  const revealItems = document.querySelectorAll(".reveal");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (reducedMotion || !("IntersectionObserver" in window)) {
-    revealItems.forEach(function (item) {
-      item.classList.add("is-visible");
-    });
-  } else {
-    const revealObserver = new IntersectionObserver(
-      function (entries, observer) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
-    );
-
-    revealItems.forEach(function (item) {
-      revealObserver.observe(item);
-    });
-  }
-
   // Подсветка активного пункта меню.
   const navLinks = Array.from(document.querySelectorAll(".site-nav .nav-link[href^='#']"));
   const navSections = navLinks
@@ -117,20 +91,36 @@
       return item.section;
     });
 
-  let spyTicking = false;
+  const siteNav = document.querySelector(".site-nav");
+  const headerScrollOffset = 12;
+  let sectionPositions = [];
+  let activeSectionId = null;
+  let scrollTicking = false;
+
+  function cacheSectionPositions() {
+    sectionPositions = navSections.map(function (item) {
+      return item.section.offsetTop;
+    });
+  }
 
   function updateActiveLink() {
     const marker = window.scrollY + window.innerHeight * 0.35;
-    let activeSection = null;
+    let nextSectionId = null;
 
-    navSections.forEach(function (item) {
-      if (item.section.offsetTop <= marker) {
-        activeSection = item.section.id;
+    navSections.forEach(function (item, index) {
+      if (sectionPositions[index] <= marker) {
+        nextSectionId = item.section.id;
       }
     });
 
+    if (nextSectionId === activeSectionId) {
+      return;
+    }
+
+    activeSectionId = nextSectionId;
+
     navLinks.forEach(function (link) {
-      const isActive = activeSection !== null && link.getAttribute("href") === "#" + activeSection;
+      const isActive = activeSectionId !== null && link.getAttribute("href") === "#" + activeSectionId;
       link.classList.toggle("active", isActive);
 
       if (isActive) {
@@ -141,34 +131,39 @@
     });
   }
 
-  function requestActiveLinkUpdate() {
-    if (spyTicking) {
-      return;
-    }
+  function updateScrollUI() {
+    updateActiveLink();
 
-    spyTicking = true;
-    window.requestAnimationFrame(function () {
-      updateActiveLink();
-      spyTicking = false;
-    });
-  }
-
-  window.addEventListener("scroll", requestActiveLinkUpdate, { passive: true });
-  window.addEventListener("resize", requestActiveLinkUpdate);
-  updateActiveLink();
-
-  // Тень у шапки после начала прокрутки.
-  const siteNav = document.querySelector(".site-nav");
-  const headerScrollOffset = 12;
-
-  function updateHeader() {
     if (siteNav) {
       siteNav.classList.toggle("is-scrolled", window.scrollY > headerScrollOffset);
     }
   }
 
-  window.addEventListener("scroll", updateHeader, { passive: true });
-  updateHeader();
+  function requestScrollUpdate() {
+    if (scrollTicking) {
+      return;
+    }
+
+    scrollTicking = true;
+    window.requestAnimationFrame(function () {
+      updateScrollUI();
+      scrollTicking = false;
+    });
+  }
+
+  cacheSectionPositions();
+  updateScrollUI();
+
+  window.addEventListener("scroll", requestScrollUpdate, { passive: true });
+  window.addEventListener("resize", function () {
+    cacheSectionPositions();
+    updateScrollUI();
+  });
+
+  window.addEventListener("load", function () {
+    cacheSectionPositions();
+    updateScrollUI();
+  });
 
   // Закрываем мобильное меню после перехода по ссылке.
   const navCollapse = document.getElementById("siteNav");
