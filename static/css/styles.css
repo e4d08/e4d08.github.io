@@ -196,6 +196,23 @@ p {
   box-shadow: inset 0 0 0 1px var(--border);
 }
 
+.site-nav .nav-link--magic {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.site-nav .nav-link--magic i {
+  font-size: 0.82rem;
+}
+
+.site-nav .nav-link--magic:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
 .nav-actions {
   position: relative;
   z-index: 2;
