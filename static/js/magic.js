@@ -2,6 +2,7 @@
   "use strict";
 
   const authView = document.getElementById("authView");
+  const authGrid = document.getElementById("authGrid");
   const loadingView = document.getElementById("loadingView");
   const reportView = document.getElementById("reportView");
   const authError = document.getElementById("authError");
@@ -15,14 +16,16 @@
   const reportNotes = document.getElementById("reportNotes");
   const restartButton = document.getElementById("restartButton");
 
-  if (!authView || !loadingView || !reportView || !authError || !restartButton) {
+  if (!authView || !authGrid || !loadingView || !reportView || !authError || !restartButton) {
     return;
   }
 
   let busy = false;
 
   function setView(view) {
-    authView.hidden = view !== authView;
+    const showAuth = view === authView;
+    authGrid.hidden = !showAuth;
+    authView.hidden = !showAuth;
     loadingView.hidden = view !== loadingView;
     reportView.hidden = view !== reportView;
   }
