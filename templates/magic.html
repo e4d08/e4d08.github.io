@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru" data-bs-theme="light" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Магический разбор открытого профиля ВКонтакте с помощью DeepSeek.">
+  <meta name="theme-color" content="#f6f4ef">
+  <title>Магический разбор — Дан Кахян</title>
+
+  <link rel="icon" href="{{ url_for('static', filename='assets/favicon.svg') }}" type="image/svg+xml">
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var stored = null;
+      try { stored = localStorage.getItem('bio-theme'); } catch (e) {}
+      var theme = ['light', 'dark', 'system'].indexOf(stored) !== -1 ? stored : 'system';
+      var dark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.setAttribute('data-theme', theme);
+      root.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+      var themeColor = document.querySelector('meta[name="theme-color"]');
+      if (themeColor) {
+        themeColor.setAttribute('content', dark ? '#0c0c10' : '#f6f4ef');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/magic.css') }}" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header" id="top">
+    <nav class="navbar site-nav" aria-label="Навигация">
+      <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}">
+          <span class="brand-name">Дан Кахян</span>
+        </a>
+        <a class="magic-back" href="{{ url_for('index') }}">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          На главную
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="magic-page">
+    <div class="container">
+      <header class="magic-intro">
+        <p class="eyebrow"><span>✦</span> Эксперимент</p>
+        <h1 class="magic-title">Магический <span class="text-gradient">разбор</span></h1>
+        <p class="magic-subtitle">
+          Авторизуйтесь через VK ID — соберём открытые данные вашего профиля
+          и попросим DeepSeek найти в них неочевидные закономерности.
+        </p>
+      </header>
+
+      <div class="magic-grid">
+        <section class="magic-card" id="authView" aria-labelledby="authTitle">
+          <div class="magic-card-heading">
+            <span class="magic-icon" aria-hidden="true"><i class="bi bi-stars"></i></span>
+            <div>
+              <h2 id="authTitle">Подключить профиль</h2>
+              <p>Один вход через VK ID, дальше всё сделаем сами.</p>
+            </div>
+          </div>
+
+          {% if magic_configured %}
+            <div
+              id="vkAuthContainer"
+              class="vk-auth-container"
+              data-app-id="{{ vk_app_id }}"
+              data-redirect-url="{{ vk_redirect_url }}"
+              data-scope="{{ vk_scope }}"
+            ></div>
+            <p class="magic-legal">
+              Продолжая, вы разрешаете анализ открытых данных своего профиля.
+              В отчёт не попадут токены и служебные данные.
+            </p>
+          {% else %}
+            <div class="magic-alert" role="alert">
+              Сервис пока не настроен: не заданы токены VK API и DeepSeek.
+              Добавьте их в <code>.env</code> на сервере.
+            </div>
+          {% endif %}
+
+          <p class="magic-error" id="authError" role="alert" hidden></p>
+        </section>
+
+        <aside class="magic-card magic-side" aria-labelledby="howTitle">
+          <p class="eyebrow"><span>?</span> Как это работает</p>
+          <h2 id="howTitle">Три шага</h2>
+          <ol class="magic-steps">
+            <li>
+              <span>01</span>
+              <div>
+                <strong>Авторизация</strong>
+                <p>Подтверждаете вход через VK ID. Это нужно только чтобы понять, чей профиль анализировать.</p>
+              </div>
+            </li>
+            <li>
+              <span>02</span>
+              <div>
+                <strong>Сбор данных</strong>
+                <p>Сервер читает открытые данные профиля, стену и подписки через VK API.</p>
+              </div>
+            </li>
+            <li>
+              <span>03</span>
+              <div>
+                <strong>Анализ</strong>
+                <p>DeepSeek формирует отчёт с предположениями и обоснованиями по каждому пункту.</p>
+              </div>
+            </li>
+          </ol>
+          <p class="magic-disclaimer">
+            Отчёт — это гипотезы на основе открытых данных, а не проверенные факты.
+            Воспринимайте его как повод для любопытства.
+          </p>
+        </aside>
+      </div>
+
+      <section class="magic-loading" id="loadingView" aria-labelledby="loadingTitle" aria-live="polite" hidden>
+        <span class="magic-spinner" aria-hidden="true"></span>
+        <h2 id="loadingTitle">Собираем магию</h2>
+        <p class="magic-loading-status" id="loadingStatus">
+          Получаем данные из VK и анализируем профиль. Обычно это занимает меньше минуты.
+        </p>
+      </section>
+
+      <section class="magic-report" id="reportView" aria-labelledby="reportTitle" tabindex="-1" hidden>
+        <div class="magic-report-head">
+          <div>
+            <p class="eyebrow"><span>✓</span> Отчёт готов</p>
+            <h2 id="reportTitle">Магический разбор</h2>
+            <p class="magic-report-subject" id="reportSubject"></p>
+          </div>
+          <div class="magic-report-meta" id="reportMeta"></div>
+        </div>
+
+        <div class="magic-report-summary" id="reportSummary"></div>
+        <div class="magic-report-sections" id="reportSections"></div>
+        <div class="magic-report-notes" id="reportNotes" hidden></div>
+
+        <div class="magic-report-actions">
+          <button class="btn btn-accent" id="restartButton" type="button">
+            Новый разбор
+          </button>
+          <a class="btn btn-ghost" href="{{ url_for('index') }}">На главную</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand">Дан Кахян</span>
+        <p class="footer-copy">Экспериментальная страница для личного использования</p>
+        <a class="footer-top" href="#top" aria-label="Наверх">
+          <i class="bi bi-arrow-up" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="magic-noscript">
+      Для работы этой страницы нужен JavaScript.
+    </div>
+  </noscript>
+
+  {% if magic_configured %}
+    <script src="https://unpkg.com/@vkid/sdk@2.6.11/dist-sdk/umd/index.js"></script>
+    <script src="{{ url_for('static', filename='js/magic.js') }}"></script>
+  {% endif %}
+</body>
+</html>
