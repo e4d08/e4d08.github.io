@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f6f4ef">
   <title>Дан Кахян — студент и разработчик</title>
 
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{{ url_for('static', filename='assets/favicon.svg') }}" type="image/svg+xml">
 
   <script>
     // Тема применяется до отрисовки страницы, чтобы избежать мигания.
@@ -31,7 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="css/styles.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -131,7 +131,7 @@
               <div class="portrait-orbit portrait-orbit--front" aria-hidden="true"></div>
 
               <figure class="portrait">
-                <img class="portrait-photo" src="assets/picture.jpg" alt="Дан Кахян" width="622" height="800" decoding="async">
+                <img class="portrait-photo" src="{{ url_for('static', filename='assets/picture.jpg') }}" alt="Дан Кахян" width="622" height="800" decoding="async">
                 <figcaption class="portrait-caption">СПбГУ · матмех</figcaption>
               </figure>
 
@@ -403,6 +403,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/main.js"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>
